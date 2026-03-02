@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Maison Solignac — Accès privé</title>
+
+    <!-- Fonts (libres) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --ivory: #F6F1E8;
+            --offwhite: #FBFAF7;
+            --sand: #E8DEC9;
+            --warmgray: #6E6A63;
+            --softblack: #141414;
+            --champagne: #C8B37E;
+            --serif: "Playfair Display", ui-serif, Georgia, serif;
+            --sans: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            --radius: 18px;
+            --shadow: 0 12px 28px rgba(20, 20, 20, .06);
+            --border: 1px solid rgba(110, 106, 99, .22);
+            --border2: 1px solid rgba(232, 222, 201, .85);
+            --line: rgba(200, 179, 126, .35);
+            --focus: rgba(200, 179, 126, .18);
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        html,
+        body {
+            height: 100%;
+        }
+        
+        body {
+            margin: 0;
+            background: var(--offwhite);
+            color: var(--softblack);
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+         ::selection {
+            background: rgba(200, 179, 126, .22);
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none;
+            text-underline-offset: 3px;
+        }
+        
+        a.underline {
+            text-decoration: underline;
+            text-decoration-color: rgba(200, 179, 126, .55);
+        }
+        
+        a.underline:hover {
+            text-decoration-color: rgba(200, 179, 126, 1);
+        }
+        /* Layout */
+        
+        .wrap {
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .main {
+            flex: 1;
+            padding: 28px 0 56px;
+        }
+        /* Header/Footer */
+        
+        header {
+            padding: 22px 0;
+        }
+        
+        .headerRow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        
+        .wordmark {
+            font-family: var(--serif);
+            letter-spacing: .2px;
+            font-size: 18px;
+            color: rgba(20, 20, 20, .92);
+            transition: color .18s ease;
+            white-space: nowrap;
+        }
+        
+        .wordmark:hover {
+            color: rgba(20, 20, 20, 1);
+        }
+        
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 13px;
+            color: rgba(110, 106, 99, .95);
+        }
+        
+        nav a {
+            transition: color .18s ease;
+        }
+        
+        nav a:hover {
+            color: rgba(20, 20, 20, .95);
+        }
+        
+        footer {
+            padding: 24px 0 34px;
+            color: rgba(110, 106, 99, .95);
+            font-size: 13px;
+        }
+        
+        .footerLine {
+            height: 1px;
+            background: rgba(232, 222, 201, .9);
+        }
+        
+        .footerRow {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        @media(min-width: 680px) {
+            .footerRow {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+        /* Typography */
+        
+        h1,
+        h2 {
+            font-family: var(--serif);
+            font-weight: 500;
+            letter-spacing: -.2px;
+            margin: 0;
+        }
+        
+        h1 {
+            font-size: 34px;
+            line-height: 1.08;
+        }
+        
+        @media(min-width: 680px) {
+            h1 {
+                font-size: 42px;
+            }
+        }
+        
+        h2 {
+            font-size: 20px;
+            line-height: 1.25;
+        }
+        
+        p {
+            margin: 0;
+            color: rgba(110, 106, 99, .98);
+            line-height: 1.6;
+        }
+        
+        .lead {
+            margin-top: 14px;
+            max-width: 58ch;
+        }
+        
+        .fineLine {
+            height: 1px;
+            width: 100%;
+            background: var(--line);
+            margin-top: 22px;
+        }
+        /* Card */
+        
+        .card {
+            margin-top: 22px;
+            border-radius: var(--radius);
+            background: rgba(246, 241, 232, .35);
+            border: var(--border2);
+            box-shadow: var(--shadow);
+        }
+        
+        .cardInner {
+            padding: 22px;
+        }
+        
+        @media(min-width: 680px) {
+            .cardInner {
+                padding: 28px;
+            }
+        }
+        /* Inputs */
+        
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        label {
+            font-size: 13px;
+            color: rgba(110, 106, 99, .98);
+        }
+        
+        .req {
+            color: rgba(110, 106, 99, .98);
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"],
+        textarea {
+            width: 100%;
+            border-radius: 14px;
+            background: var(--offwhite);
+            border: 1px solid rgba(110, 106, 99, .28);
+            padding: 12px 14px;
+            font-size: 14px;
+            color: rgba(20, 20, 20, .95);
+            outline: none;
+            transition: border-color .18s ease, box-shadow .18s ease;
+            box-shadow: 0 1px 0 rgba(20, 20, 20, .02);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        input::placeholder,
+        textarea::placeholder {
+            color: rgba(110, 106, 99, .65);
+        }
+        
+        input:focus,
+        textarea:focus {
+            border-color: rgba(200, 179, 126, .75);
+            box-shadow: 0 0 0 4px var(--focus);
+        }
+        /* Button */
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            border-radius: 14px;
+            padding: 12px 16px;
+            font-size: 14px;
+            letter-spacing: .2px;
+            background: transparent;
+            border: 1px solid rgba(110, 106, 99, .42);
+            color: rgba(20, 20, 20, .92);
+            cursor: pointer;
+            transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+            user-select: none;
+        }
+        
+        .btn:hover {
+            border-color: rgba(200, 179, 126, .78);
+            box-shadow: 0 8px 18px rgba(20, 20, 20, .06);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .btn[disabled] {
+            opacity: .55;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+        /* Micro UI */
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        
+        @media(min-width: 680px) {
+            .grid.two {
+                grid-template-columns: 1fr 1fr;
+            }
+            .grid.three {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+            .grid.addr {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+        
+        .section {
+            margin-top: 26px;
+        }
+        
+        .sectionHead {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .sectionHead p {
+            font-size: 13px;
+            max-width: 70ch;
+        }
+        
+        .divider {
+            height: 1px;
+            background: rgba(110, 106, 99, .18);
+            margin: 18px 0 0;
+        }
+        /* Checkbox */
+        
+        .checkRow {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        
+        .checkBox {
+            width: 18px;
+            height: 18px;
+            border-radius: 6px;
+            border: 1px solid rgba(110, 106, 99, .42);
+            background: var(--offwhite);
+            box-shadow: 0 1px 0 rgba(20, 20, 20, .02);
+            margin-top: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            cursor: pointer;
+            transition: border-color .18s ease, box-shadow .18s ease;
+            outline: none;
+        }
+        
+        .checkBox:focus {
+            border-color: rgba(200, 179, 126, .75);
+            box-shadow: 0 0 0 4px var(--focus);
+        }
+        
+        .checkBox[data-checked="true"] {
+            border-color: rgba(200, 179, 126, .85);
+        }
+        
+        .checkDot {
+            width: 100%;
+            height: 100%;
+            border-radius: 5px;
+            background: rgba(200, 179, 126, .55);
+            opacity: 0;
+            transition: opacity .16s ease;
+        }
+        
+        .checkBox[data-checked="true"] .checkDot {
+            opacity: 1;
+        }
+        
+        .checkText {
+            font-size: 14px;
+            color: rgba(20, 20, 20, .9);
+            line-height: 1.5;
+        }
+        
+        .checkHint {
+            font-size: 12px;
+            color: rgba(110, 106, 99, .92);
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+        /* Messages */
+        
+        .note {
+            font-size: 12px;
+            color: rgba(110, 106, 99, .92);
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+        
+        .msg {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(110, 106, 99, .22);
+            background: rgba(246, 241, 232, .25);
+            font-size: 13px;
+            color: rgba(20, 20, 20, .86);
+            line-height: 1.5;
+            display: none;
+        }
+        
+        .msg.show {
+            display: block;
+        }
+        
+        .msg.success {
+            border-color: rgba(200, 179, 126, .35);
+        }
+        /* Page visibility + transitions */
+        
+        .view {
+            display: none;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity .32s ease, transform .32s ease;
+        }
+        
+        .view.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Gate full center */
+        
+        .gateFrame {
+            min-height: calc(100vh - 150px);
+            display: grid;
+            place-items: center;
+            padding: 26px 0;
+        }
+        
+        .gateBox {
+            width: 100%;
+            max-width: 520px;
+        }
+        /* Conditions typography */
+        
+        .legal {
+            margin-top: 18px;
+            color: rgba(20, 20, 20, .9);
+            font-size: 15px;
+            line-height: 1.75;
+        }
+        
+        .legal h2 {
+            margin-top: 26px;
+            font-size: 22px;
+        }
+        
+        .legal ul {
+            margin: 10px 0 0 18px;
+            color: rgba(20, 20, 20, .88);
+        }
+        
+        .legal li {
+            margin: 6px 0;
+        }
+        
+        .contactBox {
+            margin-top: 14px;
+            border-radius: var(--radius);
+            border: var(--border2);
+            background: rgba(246, 241, 232, .32);
+            padding: 16px;
+        }
+        /* Reduce motion */
+        
+        @media (prefers-reduced-motion: reduce) {
+            .view,
+            .btn,
+            input,
+            textarea,
+            nav a,
+            .wordmark {
+                transition: none !important;
+            }
+        }
+        /* Tiny watermark line */
+        
+        .micro {
+            font-size: 11px;
+            color: rgba(110, 106, 99, .9);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+
+        <!-- Header (hidden on gate for full minimalism; shown on other views) -->
+        <header id="siteHeader" style="display:none;">
+            <div class="container">
+                <div class="headerRow">
+                    <a href="#/inscription" class="wordmark" data-link>Maison Solignac</a>
+                    <nav>
+                        <a href="#/conditions" data-link>Conditions</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="container">
+
+                <!-- VIEW: Gate -->
+                <section id="view-gate" class="view active">
+                    <div class="gateFrame">
+                        <div class="gateBox">
+                            <div>
+                                <h1>Accès réservé</h1>
+                                <p class="lead">Maison Solignac — espace privé. Saisissez le code d’entrée pour poursuivre.</p>
+                                <div class="fineLine"></div>
+                            </div>
+
+                            <div class="card" style="margin-top:22px;">
+                                <div class="cardInner">
+                                    <form id="gateForm" autocomplete="off" novalidate>
+                                        <div class="field">
+                                            <label for="gateCode">Code d’entrée</label>
+                                            <input id="gateCode" name="code" type="text" inputmode="numeric" placeholder="—" />
+                                        </div>
+
+                                        <div id="gateMsg" class="msg" aria-live="polite"></div>
+
+                                        <div style="margin-top:16px;">
+                                            <button class="btn" type="submit" id="gateBtn">Entrer</button>
+                                        </div>
+
+                                        <p class="note">Espace destiné à des profils majeurs. Aucune incitation à la consommation.</p>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <p class="micro" style="margin-top:16px;">Interface de démonstration (maquette).</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: Inscription -->
+                <section id="view-inscription" class="view">
+                    <div style="max-width: 740px;">
+                        <h1>Demande de coffret — espace collaboration</h1>
+                        <p class="lead">
+                            Vodka d’auteur française artisanale, pensée dans un univers gastronomique.<br> Précision, rareté, distinction internationale — note inédite de <span style="color:rgba(20,20,20,.95)">99</span>.
+                        </p>
+                        <div class="fineLine"></div>
+                    </div>
+
+                    <div class="card" style="margin-top:26px;">
+                        <div class="cardInner">
+                            <form id="appForm" novalidate>
+                                <!-- Honeypot -->
+                                <input type="text" name="company" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+
+                                <div class="section">
+                                    <div class="sectionHead">
+                                        <h2>Coordonnées</h2>
+                                        <p>Informations nécessaires à la gestion de votre demande.</p>
+                                    </div>
+
+                                    <div class="grid two" style="margin-top:16px;">
+                                        <div class="field">
+                                            <label for="firstName">Prénom <span class="req">*</span></label>
+                                            <input id="firstName" name="firstName" type="text" required />
+                                        </div>
+                                        <div class="field">
+                                            <label for="lastName">Nom <span class="req">*</span></label>
+                                            <input id="lastName" name="lastName" type="text" required />
+                                        </div>
+                                        <div class="field">
+                                            <label for="email">Email <span class="req">*</span></label>
+                                            <input id="email" name="email" type="email" required />
+                                        </div>
+                                        <div class="field">
+                                            <label for="phone">Téléphone (optionnel)</label>
+                                            <input id="phone" name="phone" type="tel" />
+                                        </div>
+                                    </div>
+
+                                    <div class="divider"></div>
+
+                                    <div class="grid three" style="margin-top:16px;">
+                                        <div class="field">
+                                            <label for="instagramUrl">Instagram (URL)</label>
+                                            <input id="instagramUrl" name="instagramUrl" type="url" placeholder="https://..." />
+                                        </div>
+                                        <div class="field">
+                                            <label for="tiktokUrl">TikTok (URL)</label>
+                                            <input id="tiktokUrl" name="tiktokUrl" type="url" placeholder="https://..." />
+                                        </div>
+                                        <div class="field">
+                                            <label for="youtubeUrl">YouTube (URL)</label>
+                                            <input id="youtubeUrl" name="youtubeUrl" type="url" placeholder="https://..." />
+                                        </div>
+                                    </div>
+
+                                    <div style="margin-top:18px; display:flex; flex-direction:column; gap:12px;">
+                                        <div class="checkRow">
+                                            <button type="button" class="checkBox" id="audienceMostlyAdult" data-checked="false" aria-pressed="false">
+                        <span class="checkDot" aria-hidden="true"></span>
+                      </button>
+                                            <div>
+                                                <div class="checkText">Audience majoritairement adulte</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="checkRow">
+                                            <button type="button" class="checkBox" id="isAdultConfirmed" data-checked="false" aria-pressed="false">
+                        <span class="checkDot" aria-hidden="true"></span>
+                      </button>
+                                            <div>
+                                                <div class="checkText">Je confirme être majeur (+18) <span class="req">*</span></div>
+                                                <div class="checkHint" id="adultHint" style="display:none;">Confirmation majorité requise.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="section">
+                                    <div class="sectionHead">
+                                        <h2>Adresse d’expédition</h2>
+                                        <p>Utilisée uniquement pour l’envoi du coffret, selon validation.</p>
+                                    </div>
+
+                                    <div class="grid" style="margin-top:16px;">
+                                        <div class="field">
+                                            <label for="shipStreet">Rue <span class="req">*</span></label>
+                                            <input id="shipStreet" name="shipStreet" type="text" required />
+                                        </div>
+                                        <div class="field">
+                                            <label for="shipComplement">Complément (optionnel)</label>
+                                            <input id="shipComplement" name="shipComplement" type="text" />
+                                        </div>
+
+                                        <div class="grid addr">
+                                            <div class="field">
+                                                <label for="shipPostalCode">Code postal <span class="req">*</span></label>
+                                                <input id="shipPostalCode" name="shipPostalCode" type="text" required />
+                                            </div>
+                                            <div class="field">
+                                                <label for="shipCity">Ville <span class="req">*</span></label>
+                                                <input id="shipCity" name="shipCity" type="text" required />
+                                            </div>
+                                            <div class="field">
+                                                <label for="shipCountry">Pays <span class="req">*</span></label>
+                                                <input id="shipCountry" name="shipCountry" type="text" required value="France" />
+                                            </div>
+                                        </div>
+
+                                        <div class="field">
+                                            <label for="message">Notes / message (optionnel)</label>
+                                            <textarea id="message" name="message" placeholder="—"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="section">
+                                    <div class="sectionHead">
+                                        <h2>Engagements</h2>
+                                        <p>Les engagements ci-dessous sont requis pour toute collaboration.</p>
+                                    </div>
+
+                                    <div style="margin-top:16px; display:flex; flex-direction:column; gap:12px;">
+                                        <div class="checkRow">
+                                            <button type="button" class="checkBox" id="c1" data-checked="false" aria-pressed="false">
+                        <span class="checkDot" aria-hidden="true"></span>
+                      </button>
+                                            <div>
+                                                <div class="checkText">Unboxing autorisé — aucune dégustation filmée <span class="req">*</span></div>
+                                                <div class="checkHint" id="c1Hint" style="display:none;">Engagement requis.</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="checkRow">
+                                            <button type="button" class="checkBox" id="c2" data-checked="false" aria-pressed="false">
+                        <span class="checkDot" aria-hidden="true"></span>
+                      </button>
+                                            <div>
+                                                <div class="checkText">Pas de discours promotionnel incitant à l’achat <span class="req">*</span></div>
+                                                <div class="checkHint" id="c2Hint" style="display:none;">Engagement requis.</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="checkRow">
+                                            <button type="button" class="checkBox" id="c3" data-checked="false" aria-pressed="false">
+                        <span class="checkDot" aria-hidden="true"></span>
+                      </button>
+                                            <div>
+                                                <div class="checkText">Mentions obligatoires si prise de parole : Produit offert + L’abus d’alcool est dangereux pour la santé <span class="req">*</span></div>
+                                                <div class="checkHint" id="c3Hint" style="display:none;">Engagement requis.</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="divider"></div>
+
+                                        <div class="checkRow">
+                                            <button type="button" class="checkBox" id="terms" data-checked="false" aria-pressed="false">
+                        <span class="checkDot" aria-hidden="true"></span>
+                      </button>
+                                            <div>
+                                                <div class="checkText">
+                                                    Je confirme avoir lu et accepté les
+                                                    <a class="underline" href="#/conditions" data-link>Conditions</a>
+                                                    <span class="req"> *</span>
+                                                </div>
+                                                <div class="checkHint" id="termsHint" style="display:none;">Acceptation des conditions requise.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="appMsg" class="msg success" aria-live="polite" style="margin-top:18px;"></div>
+
+                                    <div style="margin-top:18px;">
+                                        <button class="btn" type="submit" id="appBtn">Confirmer ma demande</button>
+                                    </div>
+
+                                    <p class="note">
+                                        En soumettant ce formulaire, vous déclarez être majeur et accepter les conditions de collaboration.
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: Conditions -->
+                <section id="view-conditions" class="view">
+                    <div style="max-width: 760px;">
+                        <h1>Conditions — CGU / CGV / Charte de collaboration</h1>
+                        <p class="lead">Document de référence (placeholder). À finaliser avec conseil juridique avant mise en production.</p>
+                        <div class="fineLine"></div>
+
+                        <div class="legal">
+                            <h2>1. Objet</h2>
+                            <ul>
+                                <li>Définition de l’espace privé et du formulaire de demande de coffret.</li>
+                                <li>Cadre éditorial : savoir-faire, univers gastronomique, précision, rareté, distinction.</li>
+                                <li>Aucune incitation à la consommation.</li>
+                            </ul>
+
+                            <h2>2. Éligibilité</h2>
+                            <ul>
+                                <li>Réservé aux personnes majeures (+18).</li>
+                                <li>Audience majoritairement adulte requise ou justifiée selon les cas.</li>
+                                <li>Maison Solignac se réserve le droit de refuser une demande.</li>
+                            </ul>
+
+                            <h2>3. Obligations légales & mentions</h2>
+                            <ul>
+                                <li>Si prise de parole : mention “Produit offert”.</li>
+                                <li>Ajout obligatoire : “L’abus d’alcool est dangereux pour la santé”.</li>
+                                <li>Conformité aux règles en vigueur (publicité, transparence, plateformes).</li>
+                            </ul>
+
+                            <h2>4. Interdictions</h2>
+                            <ul>
+                                <li>Aucune dégustation filmée.</li>
+                                <li>Aucun discours promotionnel incitant à l’achat.</li>
+                                <li>Aucun contenu associé à l’univers “soirée / fête”.</li>
+                            </ul>
+
+                            <h2>5. Données personnelles (RGPD) — placeholder</h2>
+                            <ul>
+                                <li>Données collectées : coordonnées, réseaux, adresse d’expédition, message.</li>
+                                <li>Finalité : traitement de la demande et échanges liés à la collaboration.</li>
+                                <li>Base légale : consentement / intérêt légitime (à préciser).</li>
+                                <li>Durée de conservation : à définir (ex. 12–24 mois) selon politique interne.</li>
+                                <li>Droits : accès, rectification, suppression, opposition (procédure à préciser).</li>
+                            </ul>
+
+                            <h2>6. Confidentialité</h2>
+                            <ul>
+                                <li>Usage limité aux équipes habilitées.</li>
+                                <li>Mesures de sécurité raisonnables (accès, minimisation).</li>
+                            </ul>
+
+                            <h2>7. Contact</h2>
+                            <p>Pour toute demande relative à une inscription, aux conditions ou aux données :</p>
+                            <div class="contactBox">
+                                <div style="font-size:13px;">
+                                    Contact :
+                                    <a class="underline" href="mailto:sm@maisonsolignac.com">sm@maisonsolignac.com</a>
+                                </div>
+                            </div>
+
+                            <div style="margin-top:18px; font-size:13px; color: rgba(110,106,99,.95);">
+                                <a class="underline" href="#/inscription" data-link>Revenir à l’inscription</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: Merci -->
+                <section id="view-merci" class="view">
+                    <div style="max-width: 720px;">
+                        <h1>Demande enregistrée</h1>
+                        <p class="lead">Vous recevrez une confirmation par email.</p>
+                        <div class="fineLine"></div>
+
+                        <div class="card" style="margin-top:26px;">
+                            <div class="cardInner">
+                                <p style="font-size:14px; color: rgba(20,20,20,.88); line-height:1.6;">
+                                    Pour consulter les conditions de collaboration, vous pouvez accéder au document dédié.
+                                </p>
+                                <div style="margin-top:18px; font-size:13px;">
+                                    <a class="underline" href="#/conditions" data-link>Voir les Conditions</a>
+                                </div>
+
+                                <div style="margin-top:20px; font-size:13px;">
+                                    <a class="underline" href="#/inscription" data-link>Nouvelle demande (démo)</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="micro" style="margin-top:16px;">Aucun envoi réel — simulation d’interface.</p>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <div class="footerLine"></div>
+                <div class="footerRow">
+                    <div>Maison Solignac</div>
+                    <div>Contact : <a class="underline" href="mailto:sm@maisonsolignac.com">sm@maisonsolignac.com</a></div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ---- Minimal router (hash) ----
+        const views = {
+            gate: document.getElementById("view-gate"),
+            inscription: document.getElementById("view-inscription"),
+            conditions: document.getElementById("view-conditions"),
+            merci: document.getElementById("view-merci"),
+        };
+        const header = document.getElementById("siteHeader");
+
+        const state = {
+            gateOk: false
+        };
+
+        function setActiveView(name) {
+            Object.values(views).forEach(v => v.classList.remove("active"));
+            views[name].classList.add("active");
+
+            // Header hidden on gate, visible elsewhere
+            header.style.display = (name === "gate") ? "none" : "block";
+
+            // Scroll reset
+            window.scrollTo({
+                top: 0,
+                behavior: "instant"
+            });
+        }
+
+        function route() {
+            const hash = (location.hash || "#/").replace("#", "");
+            const path = hash.startsWith("/") ? hash : "/";
+            const segment = path.split("/")[1] || "";
+
+            if (!segment || segment === "") {
+                setActiveView("gate");
+                return;
+            }
+
+            if (segment === "conditions") {
+                // accessible from anywhere
+                setActiveView("conditions");
+                return;
+            }
+
+            if (segment === "inscription") {
+                // if gate not ok, bounce to gate
+                if (!state.gateOk) {
+                    location.hash = "#/";
+                    setTimeout(() => showGateMsg("Accès requis.", false), 0);
+                    return;
+                }
+                setActiveView("inscription");
+                return;
+            }
+
+            if (segment === "merci") {
+                // demo: allow if came from submission; otherwise bounce
+                if (!state.gateOk) {
+                    location.hash = "#/";
+                    return;
+                }
+                setActiveView("merci");
+                return;
+            }
+
+            // fallback
+            setActiveView("gate");
+        }
+
+        window.addEventListener("hashchange", route);
+        document.querySelectorAll("[data-link]").forEach(a => {
+            a.addEventListener("click", () => setTimeout(route, 0));
+        });
+
+        // ---- Gate "illusion" (no code in clear) ----
+        // We store a SHA-256 hash of "99" here, but this remains client-side and can be reverse-engineered.
+        // It's enough for a demonstration mock.
+        const GATE_HASH_HEX = "8c1f1046219ddd216a023f792356ddf127fce372a72ec9b4cdac989ee5b0b455"; // SHA-256("99")
+
+        async function sha256Hex(str) {
+            const enc = new TextEncoder().encode(str);
+            const buf = await crypto.subtle.digest("SHA-256", enc);
+            const arr = Array.from(new Uint8Array(buf));
+            return arr.map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+
+        function showGateMsg(text, ok) {
+            const el = document.getElementById("gateMsg");
+            el.textContent = text;
+            el.classList.add("show");
+            el.classList.toggle("success", !!ok);
+        }
+
+        document.getElementById("gateForm").addEventListener("submit", async(e) => {
+            e.preventDefault();
+            const btn = document.getElementById("gateBtn");
+            const code = (document.getElementById("gateCode").value || "").trim();
+            const msg = document.getElementById("gateMsg");
+            msg.classList.remove("show");
+
+            if (!code) {
+                showGateMsg("Code requis", false);
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Vérification…";
+
+            // simulate server latency
+            await new Promise(r => setTimeout(r, 520));
+
+            try {
+                const hash = await sha256Hex(code);
+                if (hash !== GATE_HASH_HEX) {
+                    showGateMsg("Code invalide", false);
+                    state.gateOk = false;
+                    return;
+                }
+                state.gateOk = true;
+                showGateMsg("Accès validé", true);
+                await new Promise(r => setTimeout(r, 350));
+                location.hash = "#/inscription";
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Entrer";
+            }
+        });
+
+        // ---- Checkbox micro-component ----
+        function wireCheck(id) {
+            const el = document.getElementById(id);
+            el.addEventListener("click", () => {
+                const next = el.getAttribute("data-checked") !== "true";
+                el.setAttribute("data-checked", String(next));
+                el.setAttribute("aria-pressed", String(next));
+            });
+            el.addEventListener("keydown", (e) => {
+                if (e.key === " " || e.key === "Enter") {
+                    e.preventDefault();
+                    el.click();
+                }
+            });
+            el.tabIndex = 0;
+        }
+
+        ["audienceMostlyAdult", "isAdultConfirmed", "c1", "c2", "c3", "terms"].forEach(wireCheck);
+
+        function isChecked(id) {
+            return document.getElementById(id).getAttribute("data-checked") === "true";
+        }
+
+        function setHint(id, show) {
+            const el = document.getElementById(id);
+            el.style.display = show ? "block" : "none";
+        }
+
+        // ---- Application submission (illusion) ----
+        const appForm = document.getElementById("appForm");
+        const appBtn = document.getElementById("appBtn");
+        const appMsg = document.getElementById("appMsg");
+
+        function isValidUrlOrEmpty(v) {
+            const s = (v || "").trim();
+            if (!s) return true;
+            return /^https?:\/\/.+/i.test(s);
+        }
+
+        appForm.addEventListener("submit", async(e) => {
+            e.preventDefault();
+            appMsg.classList.remove("show");
+            appMsg.textContent = "";
+
+            // basic validation (demo)
+            const firstName = (document.getElementById("firstName").value || "").trim();
+            const lastName = (document.getElementById("lastName").value || "").trim();
+            const email = (document.getElementById("email").value || "").trim();
+            const street = (document.getElementById("shipStreet").value || "").trim();
+            const cp = (document.getElementById("shipPostalCode").value || "").trim();
+            const city = (document.getElementById("shipCity").value || "").trim();
+            const country = (document.getElementById("shipCountry").value || "").trim();
+
+            const instagramUrl = (document.getElementById("instagramUrl").value || "").trim();
+            const tiktokUrl = (document.getElementById("tiktokUrl").value || "").trim();
+            const youtubeUrl = (document.getElementById("youtubeUrl").value || "").trim();
+
+            const adultOk = isChecked("isAdultConfirmed");
+            const c1 = isChecked("c1");
+            const c2 = isChecked("c2");
+            const c3 = isChecked("c3");
+            const terms = isChecked("terms");
+
+            // reset hints
+            setHint("adultHint", false);
+            setHint("c1Hint", false);
+            setHint("c2Hint", false);
+            setHint("c3Hint", false);
+            setHint("termsHint", false);
+
+            let ok = true;
+
+            // required fields (very light)
+            if (!firstName || !lastName || !email || !street || !cp || !city || !country) ok = false;
+
+            // email format basic
+            if (!/^\S+@\S+\.\S+$/.test(email)) ok = false;
+
+            // urls optional but must be https? if provided
+            if (!isValidUrlOrEmpty(instagramUrl) || !isValidUrlOrEmpty(tiktokUrl) || !isValidUrlOrEmpty(youtubeUrl)) ok = false;
+
+            // required checks
+            if (!adultOk) {
+                setHint("adultHint", true);
+                ok = false;
+            }
+            if (!c1) {
+                setHint("c1Hint", true);
+                ok = false;
+            }
+            if (!c2) {
+                setHint("c2Hint", true);
+                ok = false;
+            }
+            if (!c3) {
+                setHint("c3Hint", true);
+                ok = false;
+            }
+            if (!terms) {
+                setHint("termsHint", true);
+                ok = false;
+            }
+
+            if (!ok) {
+                appMsg.textContent = "Vérifiez les champs requis.";
+                appMsg.classList.add("show");
+                return;
+            }
+
+            // simulate server submit
+            appBtn.disabled = true;
+            appBtn.textContent = "Enregistrement…";
+            await new Promise(r => setTimeout(r, 850));
+
+            // illusion: show success and "send emails"
+            appMsg.textContent = "Demande enregistrée. Vous recevrez une confirmation par email.";
+            appMsg.classList.add("show");
+
+            await new Promise(r => setTimeout(r, 650));
+            appBtn.disabled = false;
+            appBtn.textContent = "Confirmer ma demande";
+
+            // optional: clear form (demo keeps it as-is for review)
+            location.hash = "#/merci";
+        });
+
+        // ---- Init route ----
+        route();
+    </script>
+</body>
+
+</html>
